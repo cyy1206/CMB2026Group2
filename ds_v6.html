@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>招商银行 · 数字学苑 | 金融进阶集训</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Segoe UI', 'Roboto', 'Inter', system-ui, -apple-system, sans-serif;
+            color: #1a2b3e;
+            line-height: 1.5;
+            padding: 0 1.5rem 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --cmb-red: #C40000;
+            --cmb-red-light: #fef1f0;
+            --cmb-red-dark: #9e0000;
+            --card-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.1), 0 5px 18px rgba(196, 0, 0, 0.03);
+            --hover-shadow: 0 25px 40px -16px rgba(196, 0, 0, 0.2);
+            --transition-smooth: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .training-container {
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 全局进度条 */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--cmb-red);
+            box-shadow: 0 0 10px #ff6a4d;
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* 导航栏/头部 */
+        .hero {
+            background: var(--cmb-red);
+            color: white;
+            border-radius: 42px 42px 42px 42px;
+            margin: 1rem 0 2.2rem 0;
+            box-shadow: 0 22px 30px -12px rgba(170, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, transparent 40%);
+            overflow: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2.2rem 0.5rem 2.2rem;
+            background: rgba(0,0,0,0.02);
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2.2rem;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 450;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            transition: var(--transition-smooth);
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-menu a:hover {
+            opacity: 1;
+            border-bottom-color: white;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem 2.2rem 2.5rem;
+        }
+        .hero-title h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .hero-title h1 span {
+            background: rgba(255,255,255,0.18);
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 450;
+        }
+        .hero-sub {
+            font-size: 1.35rem;
+            opacity: 0.9;
+            border-left: 5px solid #ffcd7e;
+            padding-left: 1.2rem;
+        }
+        .hero-badge {
+            background: white;
+            color: var(--cmb-red);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .hero-badge small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #5f2c28;
+        }
+
+        /* 卡片风格 */
+        .card {
+            background: #ffffff;
+            border-radius: 32px !important;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(196, 0, 0, 0.02);
+            transition: var(--transition-smooth);
+            border: 1px solid #f0f2f5;
+        }
+        .card:hover {
+            box-shadow: 0 25px 40px -16px rgba(196, 0, 0, 0.12), 0 8px 20px rgba(0,0,0,0.02);
+            transform: translateY(-3px);
+        }
+
+        a, button, .cmb-link {
+            color: var(--cmb-red);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 模块标题动画 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 0.7rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title h2 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: #152b40;
+            letter-spacing: -0.01em;
+            animation: slideInLeft 0.6s ease forwards;
+            opacity: 0;
+            transform: translateX(-10px);
+            animation-fill-mode: forwards;
+        }
+        .section-title .title-tag {
+            background: var(--cmb-red);
+            color: white;
+            padding: 0.25rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--cmb-red);
+            transform: translateX(-50%);
+            animation: expandLine 0.5s ease-out 0.3s forwards;
+        }
+        @keyframes slideInLeft {
+            0% { opacity: 0; transform: translateX(-10px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes expandLine {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        /* 3D翻转卡片 */
+        .product-grid-3d {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            perspective: 1200px;
+        }
+        .flip-card {
+            background: transparent;
+            height: 220px;
+            border-radius: 32px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-smooth);
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+            border-radius: 32px;
+        }
+        .flip-card:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 32px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #ffe4dc;
+            box-shadow: 0 10px 20px -8px rgba(196,0,0,0.1);
+        }
+        .flip-front {
+            background: #ffffff;
+        }
+        .flip-back {
+            background: #fefaf9;
+            transform: rotateY(180deg);
+            font-size: 0.94rem;
+            color: #204056;
+            line-height: 1.5;
+            overflow-y: auto;
+            text-align: left;
+            align-items: flex-start;
+            padding: 1.4rem;
+        }
+        .flip-front h4 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #a63028;
+            margin: 0.5rem 0 0;
+        }
+        .flip-front .product-emoji {
+            font-size: 3rem;
+        }
+
+        /* 案例折叠面板 (用于风险模块内) */
+        .case-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .case-card {
+            background: #ffffff;
+            border-radius: 26px;
+            border-top: 5px solid var(--cmb-red);
+            box-shadow: 0 10px 22px -12px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            overflow: hidden;
+        }
+        .case-header {
+            padding: 1.5rem 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            font-weight: 600;
+        }
+        .case-header h4 {
+            font-size: 1.3rem;
+            color: #003057;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .case-tag {
+            background: #fbeae7;
+            padding: 0.2rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--cmb-red);
+        }
+        .arrow {
+            font-size: 1.4rem;
+            color: var(--cmb-red);
+            transition: transform 0.25s;
+        }
+        .case-content {
+            max-height: 0;
+            padding: 0 1.8rem;
+            background: #fcfaf9;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.2s ease;
+            border-top: 0 solid #ffdad2;
+        }
+        .case-card.active .case-content {
+            max-height: 280px;
+            padding: 1.5rem 1.8rem;
+            border-top-width: 1px;
+        }
+        .case-card.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        /* 术语悬停提示 */
+        .term-details {
+            display: inline-block;
+            position: relative;
+            background: transparent;
+            border: none;
+            margin: 0 2px;
+            vertical-align: baseline;
+        }
+        .term-details summary {
+            display: inline;
+            list-style: none;
+            color: var(--cmb-red);
+            font-weight: 600;
+            border-bottom: 1px dashed var(--cmb-red);
+            cursor: default;
+        }
+        .term-details summary::-webkit-details-marker {
+            display: none;
+        }
+        .term-details .tooltip-content {
+            position: absolute;
+            background: white;
+            border: 1px solid #ffcfc0;
+            border-radius: 18px;
+            padding: 0.6rem 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            font-size: 0.85rem;
+            width: 180px;
+            bottom: 150%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: none;
+            color: #1a2b3e;
+            font-weight: normal;
+            backdrop-filter: blur(4px);
+        }
+        .term-details:hover .tooltip-content {
+            display: block;
+        }
+        .term-details[open] .tooltip-content {
+            display: block;
+        }
+
+        /* 通用网格 */
+        .grid-3col, .grid-4col { display: grid; gap: 1.8rem; }
+        .grid-3col { grid-template-columns: repeat(3,1fr); }
+        .grid-4col { grid-template-columns: repeat(4,1fr); }
+
+        .footer-note { margin-top: 2rem; text-align: center; }
+        .footer-cmb { background: var(--cmb-red); color: white; padding: 0.25rem 2.5rem; border-radius: 40px; display: inline-block; }
+
+        @media (max-width: 1000px) {
+            .product-grid-3d { grid-template-columns: repeat(2,1fr); }
+            .grid-3col, .grid-4col { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 700px) {
+            .hero-content { flex-direction: column; align-items: start; gap: 1rem; }
+            .navbar { flex-direction: column; gap: 0.5rem; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; }
+            .product-grid-3d { grid-template-columns: 1fr; }
+            .grid-3col, .grid-4col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="progress-bar"></div>
+
+    <div class="training-container">
+        <div class="hero">
+            <div class="navbar">
+                <div class="logo-area">
+                    <span class="logo-icon">🏦</span>
+                    <span class="logo-text">CMB 数字学苑</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#module1">金融本质</a>
+                    <a href="#module2">金融体系</a>
+                    <a href="#module3">金融产品</a>
+                    <a href="#module4">风险管理</a>
+                    <a href="#risk-cases">银行案例</a>  <!-- 指向风险模块内的案例锚点 -->
+                    <a href="#module6">招行特色</a>
+                    <a href="#summary">总结</a>
+                </div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-title">
+                    <h1>
+                        🏦 金融专业进阶集训
+                        <span>CMB</span>
+                    </h1>
+                    <div class="hero-sub">招商银行新员工 · 因您而变 专业致胜</div>
+                </div>
+                <div class="hero-badge">
+                    杭州分行 · 先锋训练营<br>
+                    <small>2026届校招 · 高阶金融实操</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块一：金融深度定义 -->
+        <div id="module1" class="card">
+            <div class="section-title">
+                <h2>📐 金融本质与核心功能</h2>
+                <span class="title-tag">宏观·微观·中介</span>
+            </div>
+            <div class="theory-block" style="background:#fcf7f5; border-radius:24px; padding:1.6rem 2rem; border-left:6px solid var(--cmb-red);">
+                <p><strong class="accent-text" style="color:var(--cmb-red);">金融（宏观）</strong> 是储蓄向投资转化的跨期配置系统，核心是融通资金、分散风险、传递信息。<br>
+                <strong class="accent-text" style="color:var(--cmb-red);">微观层面</strong> 表现为资产定价与交换，通过金融中介（银行、券商等）降低交易成本、解决信息不对称。</p>
+            </div>
+            <div class="grid-3col" style="margin-bottom: 0.5rem; margin-top:1.5rem;">
+                <div style="background:#f6f1f0; border-radius: 28px; padding: 1.4rem;">
+                    <h3 style="color:#a12f23;">🏛️ 金融中介理论</h3>
+                    <p>银行作为金融中介，通过规模经济处理信息、期限转换、流动性供给，缓解借贷双方直接融资的摩擦（交易成本、信息不对称）。</p>
+                </div>
+                <div style="background:#edf2f9; border-radius: 28px; padding: 1.4rem;">
+                    <h3 style="color:#a12f23;">⚠️ 信息不对称</h3>
+                    <p><strong>逆向选择</strong>（交易前）：高风险者更愿申请贷款；<strong>道德风险</strong>（交易后）：借款人或改变资金用途。银行通过尽调、抵押、贷后管理来缓释。</p>
+                </div>
+                <div style="background:#fef1e6; border-radius:28px; padding:1.4rem;">
+                    <h3 style="color:#a12f23;">⚖️ 效率vs公平</h3>
+                    <p>资源配置需兼顾经济效率（资本边际产出）与社会公平（普惠金融、绿色信贷），招行通过差异化定价与产品创新平衡二者。</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <span class="func-deep-item" style="display:inline-block; background:white; border-radius:40px; padding:0.5rem 1.5rem; border:1px solid #f0c0b6; margin-right:0.5rem;"><strong>资金融通</strong> 跨期/跨域配置</span>
+                <span class="func-deep-item" style="display:inline-block; background:white; border-radius:40px; padding:0.5rem 1.5rem; border:1px solid #f0c0b6; margin-right:0.5rem;"><strong>资源配置</strong> 效率vs公平 · 资本流向优质产业</span>
+                <span class="func-deep-item" style="display:inline-block; background:white; border-radius:40px; padding:0.5rem 1.5rem; border:1px solid #f0c0b6; margin-right:0.5rem;"><strong>风险管理</strong> 风险转移(保险/对冲)</span>
+                <span class="func-deep-item" style="display:inline-block; background:white; border-radius:40px; padding:0.5rem 1.5rem; border:1px solid #f0c0b6;"><strong>价格发现</strong> 利率/资产定价(LPR/股票估值)</span>
+            </div>
+            <div class="info-asym" style="background:#eef2f7; border-radius:40px; padding:1rem 2rem; margin-top:1.5rem;">
+                📘 核心功能深化：支付清算、激励约束、信息生产 — 银行通过信用评估、贷后监督缓解信息不对称。
+            </div>
+        </div>
+
+        <!-- 模块二：金融体系构成 -->
+        <div id="module2" class="card">
+            <div class="section-title">
+                <h2>🏛️ 金融体系与市场架构</h2>
+                <span class="title-tag">间接·直接·监管</span>
+            </div>
+            <div class="grid-3col">
+                <div class="sys-adv-card" style="background:#ffffffd9; border-radius:28px; padding:1.7rem; border:1px solid #f5dad4;">
+                    <h3 style="font-size:1.5rem; color:#a63028;">🏦 银行体系 · 间接融资</h3>
+                    <p>商业银行：信用创造、支付结算、期限转换。中央银行：货币政策（LPR、存准率）、最后贷款人、宏观审慎。政策性银行：定向支持。</p>
+                </div>
+                <div class="sys-adv-card" style="background:#ffffffd9; border-radius:28px; padding:1.7rem; border:1px solid #f5dad4;">
+                    <h3 style="font-size:1.5rem; color:#a63028;">📈 资本市场 · 直接融资</h3>
+                    <p>股票市场（股权融资）、债券市场（债权融资）、基金（集合投资）。注册制提升价格发现效率，直接连接资金供需方。</p>
+                </div>
+                <div class="sys-adv-card" style="background:#ffffffd9; border-radius:28px; padding:1.7rem; border:1px solid #f5dad4;">
+                    <h3 style="font-size:1.5rem; color:#a63028;">🛡️ 保险体系 · 风险对冲</h3>
+                    <p>人寿/财险/再保险，实现风险转移与经济补偿。保险资金运用亦为资本市场重要长期资金。</p>
+                </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.8rem; background: #ecf2f9; padding: 1.3rem 1.8rem; border-radius: 46px;">
+                <span><strong>中央银行职能</strong> 货币政策、金融稳定、LPR传导机制</span>
+                <span><strong>金融监管体系</strong> 国家金融监管总局、证监会、央行宏观审慎</span>
+                <span><strong>LPR形成</strong> 中期借贷便利+18家报价行</span>
+            </div>
+        </div>
+
+        <!-- 模块三：3D翻转金融产品 -->
+        <div id="module3" class="card">
+            <div class="section-title">
+                <h2>📦 进阶金融产品实务</h2>
+                <span class="title-tag">3D翻转卡片·悬停见详解</span>
+            </div>
+            <div class="product-grid-3d">
+                <!-- 存款 -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">💵</span>
+                            <h4>存款</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>活期/定期，利率锚定存款基准利率+浮动，存款保险保障50万。银行负债端基石，活期随存随取，定期锁定高息。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 贷款 -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">💰</span>
+                            <h4>贷款</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>零售贷款(房贷/消费贷) vs 对公贷款(流贷/项目贷)。LPR加减点定价，抵押/信用，风控核心在违约概率PD。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 基金 -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">📊</span>
+                            <h4>基金</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>公募基金：集合投资、组合管理、净值化运作。股票/债券/混合基金，按份额申赎，管理人收取费率。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 股票 -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">📋</span>
+                            <h4>股票</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>权益类资产，代表公司所有权。股东享有分红权、剩余索取权，价格波动反映企业价值及宏观预期。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 理财产品 -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">📈</span>
+                            <h4>理财产品</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>银行理财净值化转型，投资债券/非标/权益。期限匹配、风险等级R1-R5，“受人之托、代客理财”。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 资产证券化ABS -->
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <span class="product-emoji">🔗</span>
+                            <h4>资产证券化</h4>
+                        </div>
+                        <div class="flip-back">
+                            <p>将信贷资产(房贷/车贷)打包分级，发行证券。实现出表、盘活存量，基础资产现金流是关键。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块四：金融风险体系 + 整合案例研究 (风险实战) -->
+        <div id="module4" class="card">
+            <div class="section-title">
+                <h2>⚠️ 风险体系与量化管理</h2>
+                <span class="title-tag">四类风险 · VAR · 风险收益权衡</span>
+            </div>
+            <!-- 原有风险内容 -->
+            <div class="grid-4col" style="margin-bottom: 1.5rem;">
+                <div style="background:#fee9e5; border-radius: 24px; padding:1.2rem; border-left:6px solid #b22222;">
+                    <h4>📉 信用风险</h4>
+                    <p>违约概率 <details class="term-details"><summary>PD</summary><span class="tooltip-content">Probability of Default，借款人未来一年内违约的可能性。</span></details>、违约损失率 <details class="term-details"><summary>LGD</summary><span class="tooltip-content">Loss Given Default，违约后损失占比，与抵质押品相关。</span></details>。缓释：抵押、担保、信用衍生工具。</p>
+                </div>
+                <div style="background:#fff2dd; border-radius: 24px; padding:1.2rem; border-left:6px solid #cc7f2a;">
+                    <h4>📊 市场风险</h4>
+                    <p>利率/汇率/股价波动。久期、<details class="term-details"><summary>VaR</summary><span class="tooltip-content">Value at Risk，在险价值：给定置信水平(99%)、持有期内最大可能损失。</span></details>，对冲使用远期/互换。</p>
+                </div>
+                <div style="background:#e1f0f5; border-radius: 24px; padding:1.2rem; border-left:6px solid #1f7a8c;">
+                    <h4>💧 流动性风险</h4>
+                    <p>融资流动性/市场流动性。LCR、NSFR指标，压力测试。</p>
+                </div>
+                <div style="background:#efe6ff; border-radius: 24px; padding:1.2rem; border-left:6px solid #6c4f8e;">
+                    <h4>⚙️ 操作风险</h4>
+                    <p>人员/系统/流程/外部事件。巴塞尔协议基本指标法、标准法。</p>
+                </div>
+            </div>
+            <div class="risk-extended" style="background:#f3f7fc; border-radius:42px; padding:1.6rem 2rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+                    <div><span class="var-badge" style="background:var(--cmb-red);color:white;padding:0.2rem 1rem;border-radius:20px;">VAR</span> 在险价值：给定置信水平99%、持有期内最大可能损失。</div>
+                    <div><span class="var-badge">对冲</span> 衍生品(期货/期权/互换)转移风险</div>
+                    <div><span class="var-badge">分散化</span> 降低非系统性风险</div>
+                    <div><span class="var-badge">风险收益权衡</span> 高风险期望高回报</div>
+                </div>
+                <p style="margin-top:1rem;">风险管理方法：风险规避、分散、对冲、保险、资本缓冲。银行通过内部评级法(IRB)计量信用风险资本。</p>
+            </div>
+
+            <!-- 整合案例研究：风险实战案例 (添加锚点) -->
+            <div id="risk-cases" style="margin-top: 2.5rem;">
+                <h3 style="font-size: 1.8rem; color: var(--cmb-red); margin-bottom: 1.5rem; border-left: 5px solid var(--cmb-red); padding-left: 1rem;">🔎 风险案例实战</h3>
+                <div class="case-accordion">
+                    <!-- 案例1 个人房贷 -->
+                    <div class="case-card">
+                        <div class="case-header" onclick="toggleCase(this)">
+                            <h4>🏠 个人住房贷款审批 <span class="case-tag">信用风险</span></h4>
+                            <span class="arrow">▶</span>
+                        </div>
+                        <div class="case-content">
+                            <p><strong>背景：</strong>客户申请200万房贷，30年期，征信显示近期多笔查询，收入证明2.5万/月。<br>
+                            <strong>金融逻辑：</strong>评估违约概率PD、抵押率LTV（70%），收入覆盖月供2倍。<br>
+                            <strong>风险点：</strong>虚假收入、利率上升导致还款压力、房价下跌抵押不足。<br>
+                            <strong>银行应对：</strong>流水交叉验证、LTV动态监控、要求共同借款人，并采用内部评级模型打分。</p>
+                        </div>
+                    </div>
+                    <!-- 案例2 理财产品净值波动 -->
+                    <div class="case-card">
+                        <div class="case-header" onclick="toggleCase(this)">
+                            <h4>📉 理财产品净值波动 <span class="case-tag">市场风险</span></h4>
+                            <span class="arrow">▶</span>
+                        </div>
+                        <div class="case-content">
+                            <p><strong>背景：</strong>2022年末债市调整，某R2理财重仓债券，净值单周下跌0.8%，引发客户赎回。<br>
+                            <strong>金融逻辑：</strong>市值法估值，债券价格与利率反向；理财产品底层资产公允价值变动直接传导至净值。<br>
+                            <strong>风险点：</strong>客户恐慌赎回→流动性挤压→折价抛售资产→净值进一步下跌。<br>
+                            <strong>银行应对：</strong>加强投资者沟通、优化资产配置（增加平滑机制）、提高流动性资产比例。</p>
+                        </div>
+                    </div>
+                    <!-- 案例3 企业融资抉择 -->
+                    <div class="case-card">
+                        <div class="case-header" onclick="toggleCase(this)">
+                            <h4>🏭 制造企业融资抉择 <span class="case-tag">间接vs直接</span></h4>
+                            <span class="arrow">▶</span>
+                        </div>
+                        <div class="case-content">
+                            <p><strong>背景：</strong>某AA级企业需融资5亿，可选择银行贷款（利率LPR+80bp）或发行3年期债券（票面4.2%）。<br>
+                            <strong>金融逻辑：</strong>间接融资（银行审批快、约束强）；直接融资（市场定价、信息披露、投资者分散）。<br>
+                            <strong>风险点：</strong>财务杠杆上升、市场利率波动、发行失败风险。<br>
+                            <strong>银行应对：</strong>提供综合方案——承销发债+配套流动资金贷款，并利用利率互换锁定成本。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块六：招商银行特色 (原模块五已整合，这里变为模块六) -->
+        <div id="module6" class="card">
+            <div class="section-title">
+                <h2>⭐ 招商银行特色实践</h2>
+                <span class="title-tag">零售之王 · 科技赋能</span>
+            </div>
+            <div class="grid-3col">
+                <div class="feature-deep" style="background:#fefaf8; border-radius:32px; padding:1.6rem; border:1px solid #faccc2;">
+                    <h3 style="color:#b12e22;">🏆 零售金融优势</h3>
+                    <p>“零售之王”逻辑：AUM超10万亿，私人银行、信用卡、财富管理协同。运用客户分层（金葵花/私钻）提供差异化配置，交叉销售降低获客成本，通过客户画像管理信用风险。</p>
+                </div>
+                <div class="feature-deep" style="background:#fefaf8; border-radius:32px; padding:1.6rem; border:1px solid #faccc2;">
+                    <h3 style="color:#b12e22;">📱 金融科技能力</h3>
+                    <p>招商银行App、掌上生活App MAU过亿，利用大数据风控（闪贷智能审批）、摩羯智投（资产组合建议）。科技投入占营收比超4%，强化操作风险监控与反欺诈。</p>
+                </div>
+                <div class="feature-deep" style="background:#fefaf8; border-radius:32px; padding:1.6rem; border:1px solid #faccc2;">
+                    <h3 style="color:#b12e22;">🤝 客户体验与产品设计</h3>
+                    <p>“因您而变”融入产品：根据客户生命周期设计“怒江·理财规划”、房贷灵活还款。通过NPS监测优化流程，将市场风险偏好与产品适配，实现稳健收益。</p>
+                </div>
+            </div>
+            <hr style="border:none;height:2px;background:linear-gradient(90deg, transparent, var(--cmb-red), transparent);margin:1.2rem 0;">
+            <div style="text-align:right; color:#a84a3b;">—— 专业 · 严谨 · 因您而变 ——</div>
+        </div>
+
+        <!-- 总结卡片 -->
+        <div id="summary" class="card" style="background:#f3f7fb;">
+            <ul style="list-style:none; display:flex; flex-wrap:wrap; gap:1.2rem 2rem; justify-content: center;">
+                <li style="background:white; border-radius:40px; padding:0.5rem 2rem; border:1px solid #dbb6af;">✅ 金融中介与信息不对称</li>
+                <li style="background:white; border-radius:40px; padding:0.5rem 2rem; border:1px solid #dbb6af;">✅ 体系+监管+LPR</li>
+                <li style="background:white; border-radius:40px; padding:0.5rem 2rem; border:1px solid #dbb6af;">✅ 进阶产品/ABS/理财净值</li>
+                <li style="background:white; border-radius:40px; padding:0.5rem 2rem; border:1px solid #dbb6af;">✅ 风险量化/VaR/对冲</li>
+                <li style="background:white; border-radius:40px; padding:0.5rem 2rem; border:1px solid #dbb6af;">✅ 招行零售+科技+风控</li>
+            </ul>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            <div class="footer-cmb">招商银行杭州分行 · 先锋训练营 · 数字学苑版</div>
+            <p style="margin-top: 0.8rem;">2026届校招 · 金融基础知识深度集训 · 严谨内部教材<br>交互升级 · 3D翻转 · 案例折叠 · 进度追踪</p>
+        </div>
+    </div>
+
+    <script>
+        // 全局滚动进度条
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // 折叠面板函数
+        function toggleCase(header) {
+            const card = header.closest('.case-card');
+            if (!card) return;
+            card.classList.toggle('active');
+        }
+
+        // details悬停提示
+        const termDetails = document.querySelectorAll('.term-details');
+        termDetails.forEach(details => {
+            details.addEventListener('mouseenter', () => {
+                details.setAttribute('open', '');
+            });
+            details.addEventListener('mouseleave', () => {
+                details.removeAttribute('open');
+            });
+        });
+    </script>
+</body>
+</html>
